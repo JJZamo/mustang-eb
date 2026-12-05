@@ -1025,7 +1025,7 @@ async function restoreFromDrive() {
 /* ── ACTUALIZACIÓN AUTOMÁTICA ──
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga una vez. */
-const BUILD = "20261205165909";
+const BUILD = "20261205170000";
 async function checkUpdate() {
   try {
     const r = await fetch('version.json?ts=' + Date.now(), { cache: 'no-store' });
@@ -1059,10 +1059,10 @@ const Splash = (() => {
   }
   sp.addEventListener('click', close);
   // iOS deja la app en memoria: al volver no se recarga, así que se muestra al reanudar
-  // si estuvo fuera al menos 2 s (evita que salga al bajar el centro de notificaciones).
+  // si estuvo fuera al menos 30 s (no sale en cambios rápidos de app).
   document.addEventListener('visibilitychange', () => {
     if(document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
-    if(hiddenAt && Date.now() - hiddenAt >= 2000) show();
+    if(hiddenAt && Date.now() - hiddenAt >= 30000) show();
     hiddenAt = null;
   });
   window.addEventListener('pageshow', e => { if(e.persisted) show(); });
