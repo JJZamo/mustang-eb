@@ -1025,7 +1025,7 @@ async function restoreFromDrive() {
 /* ── ACTUALIZACIÓN AUTOMÁTICA ──
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga una vez. */
-const BUILD = "20261205165713";
+const BUILD = "20261205165909";
 async function checkUpdate() {
   try {
     const r = await fetch('version.json?ts=' + Date.now(), { cache: 'no-store' });
@@ -1040,19 +1040,34 @@ async function checkUpdate() {
 checkUpdate();
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') checkUpdate(); });
 
-/* ── BIENVENIDA ── se muestra al abrir la app; un toque la salta */
-(function splash() {
+/* ── BIENVENIDA ── al abrir la app y cada vez que vuelves a ella; un toque la salta */
+const Splash = (() => {
   const sp = document.getElementById('splash');
-  let t;
-  const close = () => {
-    if(!sp.isConnected) return;
+  let t, t2, hiddenAt = null;
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function close() {
+    if(sp.hidden) return;
     clearTimeout(t); sp.classList.add('out');
-    setTimeout(() => sp.remove(), 400);
-  };
+    t2 = setTimeout(() => { sp.hidden = true; sp.classList.remove('play', 'out'); }, 400);
+  }
+  function show() {
+    clearTimeout(t); clearTimeout(t2);
+    sp.classList.remove('play', 'out'); sp.hidden = false;
+    void sp.offsetWidth;                       // reinicia las animaciones
+    requestAnimationFrame(() => sp.classList.add('play'));
+    t = setTimeout(close, reduced() ? 900 : 1820);
+  }
   sp.addEventListener('click', close);
-  requestAnimationFrame(() => sp.classList.add('play'));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  t = setTimeout(close, reduced ? 900 : 1820);
+  // iOS deja la app en memoria: al volver no se recarga, así que se muestra al reanudar
+  // si estuvo fuera al menos 2 s (evita que salga al bajar el centro de notificaciones).
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+    if(hiddenAt && Date.now() - hiddenAt >= 2000) show();
+    hiddenAt = null;
+  });
+  window.addEventListener('pageshow', e => { if(e.persisted) show(); });
+  show();
+  return { show };
 })();
 
 /* ── ARRANQUE ── */
