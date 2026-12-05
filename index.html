@@ -798,6 +798,7 @@ function setLoginBtn(state) {
   s.src = 'https://accounts.google.com/gsi/client';
   s.async = true; s.defer = true;
   s.onload = () => {
+    if(!window.google) { s.onerror(); return; }
     tokenClient = google.accounts.oauth2.initTokenClient({
       client_id: CLIENT_ID,
       scope: SCOPES,
@@ -962,6 +963,24 @@ async function restoreFromDrive() {
     showToast('Datos restaurados');
   } catch(e) { if(e.message !== 'auth') showToast('Error al restaurar'); }
 }
+
+/* ── ACTUALIZACIÓN AUTOMÁTICA ──
+   La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
+   se compara con version.json (sin caché) y, si hay versión nueva, se recarga una vez. */
+const BUILD = "20261205144403";
+async function checkUpdate() {
+  try {
+    const r = await fetch('version.json?ts=' + Date.now(), { cache: 'no-store' });
+    if(!r.ok) return;
+    const { v } = await r.json();
+    if(v && v !== BUILD && localStorage.getItem('mustang_reloaded') !== v) {
+      localStorage.setItem('mustang_reloaded', v);
+      location.replace(location.pathname + '?v=' + v);
+    }
+  } catch(e) {}
+}
+checkUpdate();
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') checkUpdate(); });
 
 /* ── ARRANQUE ── */
 load(); renderCards();
