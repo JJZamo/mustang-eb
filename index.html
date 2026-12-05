@@ -224,7 +224,13 @@ button, input, textarea { font: inherit; color: inherit; }
   background: var(--surface-2); padding: 0 10px; text-align: right;
   font-family: var(--font-display); font-size: var(--t-base);
 }
-.field input[type="date"] { font-size: var(--t-sm); }
+.field input[type="date"] {
+  font-size: var(--t-sm);
+  -webkit-appearance: none; appearance: none;
+  display: block; min-width: 0; max-width: 100%;
+}
+.field input[type="date"]::-webkit-date-and-time-value { text-align: right; margin: 0; }
+.field > * { min-width: 0; }
 .field input:hover { border-color: var(--muted); }
 .field input:focus { border-color: var(--accent); }
 .field.drive { grid-template-columns: 1fr auto; }
@@ -967,7 +973,7 @@ async function restoreFromDrive() {
 /* ── ACTUALIZACIÓN AUTOMÁTICA ──
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga una vez. */
-const BUILD = "20261205144403";
+const BUILD = "20261205145007";
 async function checkUpdate() {
   try {
     const r = await fetch('version.json?ts=' + Date.now(), { cache: 'no-store' });
