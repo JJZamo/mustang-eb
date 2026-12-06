@@ -41,7 +41,7 @@ body{font-family:var(--body);color:var(--fg);margin:0}
 .screen{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
 .screen::-webkit-scrollbar{display:none}
 
-.hd{padding:calc(env(safe-area-inset-top,0px) + 28px) 24px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.hd{padding:calc(env(safe-area-inset-top,0px) + 46px) 24px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .hd .car{width:84px;height:auto;flex:none;margin-bottom:40px}
 .hd:has(.car) .upd{max-width:230px}
 .mark{font-family:'Josefin Sans';font-weight:600;font-size:12px;letter-spacing:.18em;color:var(--muted)}.mark b{color:var(--accent)}
@@ -51,9 +51,10 @@ body{font-family:var(--body);color:var(--fg);margin:0}
 .tl{background:none;border:0;font-weight:600;font-size:12.5px;color:var(--accent);min-height:32px;cursor:pointer;padding:0}
 
 /* A · tacómetro */
-.tach{width:250px;margin:14px auto 0}.tach svg{width:100%;height:100%;display:block}
-.t-read{text-align:center;margin:4px 24px 0}.t-read span{display:block;font-size:15px;font-weight:600}.t-read b{display:block;font-family:var(--num);font-weight:700;font-size:40px;line-height:1.05;font-variant-numeric:tabular-nums}.t-read small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
-.r.sv{display:grid;grid-template-columns:86px 1fr 92px;gap:12px;align-items:center;min-height:44px;padding:8px 0}
+.tach{width:214px;margin:6px auto 0}.tach svg{width:100%;height:100%;display:block}
+.t-read{text-align:center;margin:4px 24px 0}.t-read span{display:block;font-size:14px;font-weight:600}.t-read b{display:block;font-family:var(--num);font-weight:700;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}.t-read small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.r.sv{display:grid;grid-template-columns:82px 1fr 88px;gap:12px;align-items:center;min-height:40px;padding:4px 0;font-size:14px}
+.r.sv .v{font-size:15px}
 .r.sv .v{text-align:right}
 .r.sv .mini{display:block;height:4px;border-radius:2px;background:var(--faint);overflow:hidden}.r.sv .mini i{display:block;height:100%;background:var(--muted)}.r.sv .mini i.warn{background:var(--warn)}.r.sv .mini i.err{background:var(--err)}
 .r.sv.on{background:var(--soft);border-radius:12px;padding-left:12px;padding-right:12px;margin:0 -12px;width:calc(100% + 24px);border-top-color:transparent}
@@ -78,7 +79,7 @@ body{font-family:var(--body);color:var(--fg);margin:0}
 .gl{font-size:13px;font-weight:600;color:var(--muted);padding:18px 24px 4px}
 
 .dock{margin-top:auto;position:sticky;bottom:0;background:var(--bg);z-index:3}
-.regwrap{padding:12px 24px 4px;display:flex;justify-content:center}
+.regwrap{padding:8px 24px 0;display:flex;justify-content:center}
 .reg-lite{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--faint);background:none;color:var(--accent);font-weight:600;font-size:15px;cursor:pointer;transition:background-color 160ms var(--ease)}
 .reg-lite:hover,.reg-lite:active{background:var(--soft)}
 .btn.reg{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -86,7 +87,7 @@ body{font-family:var(--body);color:var(--fg);margin:0}
 .tb{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;color:var(--muted);font-size:11.5px;font-weight:600;cursor:pointer;border-radius:12px}
 .tb.on{color:var(--accent)}
 .tl.back{display:inline-flex;align-items:center;gap:4px;margin-left:-4px}
-.ltabs{display:flex;gap:18px;padding:8px 24px 0}
+.ltabs{display:flex;gap:18px;padding:4px 24px 0}
 .ltabs button{background:none;border:0;padding:0;min-height:36px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;opacity:.55;transition:opacity 160ms var(--ease)}
 .ltabs button[aria-selected="true"]{opacity:1;color:var(--fg)}
 .lbl{font-size:13px;font-weight:600;color:var(--muted);margin-top:8px}
@@ -153,7 +154,7 @@ body{font-family:var(--body);color:var(--fg);margin:0}
 .inc{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:10px}
 
 /* historial y ajustes */
-.hh{padding:calc(env(safe-area-inset-top,0px) + 24px) 24px 6px}
+.hh{padding:calc(env(safe-area-inset-top,0px) + 42px) 24px 6px}
 .hh h2{font-family:var(--num);font-weight:600;font-size:40px;line-height:1;margin-top:2px}
 .yr{font-family:var(--num);font-size:15px;color:var(--muted);padding:18px 24px 6px}
 .hrow{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--faint);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer}
@@ -881,7 +882,7 @@ async function restoreFromDrive() {
 /* ── ACTUALIZACIÓN AUTOMÁTICA ──
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga una vez. */
-const BUILD = "20261206003904";
+const BUILD = "20261206004249";
 async function checkUpdate() {
   try {
     const r = await fetch('version.json?ts=' + Date.now(), { cache: 'no-store' });
