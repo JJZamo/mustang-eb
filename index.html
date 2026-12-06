@@ -80,6 +80,8 @@ body{font-family:var(--body);color:var(--fg);margin:0}
 
 .dock{margin-top:auto;position:sticky;bottom:0;background:var(--bg);z-index:3}
 .regwrap{padding:8px 24px 0;display:flex;justify-content:center}
+.c-wrap:has(+.regwrap.mid){padding-bottom:0}
+.regwrap.mid{flex:1 1 0;align-items:center;padding:0 24px;max-height:150px}
 .reg-lite{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--faint);background:none;color:var(--accent);font-weight:600;font-size:15px;cursor:pointer;transition:background-color 160ms var(--ease)}
 .reg-lite:hover,.reg-lite:active{background:var(--soft)}
 .btn.reg{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -387,7 +389,7 @@ function tabbar(){
   return`<nav class="tabbar" aria-label="Secciones">${t('home','home',IC.home,'Inicio')}${t('hist','hist',IC.hist,'Historial')}${t('cfg','cfg',IC.cfg,'Ajustes')}</nav>`;
 }
 function foot(){return`<div class="dock">${tabbar()}</div>`}
-const regBtn=key=>`<div class="regwrap"><button class="reg-lite" data-a="${key==='tires'||key==='pads'?'comp':'reg'}">${IC.plus}<span>Registrar</span></button></div>`;
+const regBtn=(key,cls='')=>`<div class="regwrap${cls}"><button class="reg-lite" data-a="${key==='tires'||key==='pads'?'comp':'reg'}">${IC.plus}<span>Registrar</span></button></div>`;
 const curKey=()=>design()==='A'?(sel||[...PKGS].sort((a,b)=>rem(a.id)-rem(b.id))[0].id):(selB||defaultZone());
 function vtxt(r,i){const l=lvl(r,i);return`<span class="v ${l==='ok'?'':l+'-t'}">${kmTxt(r)}${l==='err'?'<em>Vencido</em>':l==='warn'?'<em>Pronto</em>':''}</span>`}
 function compRows(){
@@ -483,7 +485,7 @@ function homeB(){
   });
   const intro=enterAnim;
   return`${header(false)}<div class="c-wrap"><div class="c-car${intro?' intro':''}">${carSvg()}${pins}<svg class="lead" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg></div></div>
-  ${regBtn(selB)}${foot()}`;
+  ${regBtn(selB,' mid')}${foot()}`;
 }
 
 /* ── Historial y ajustes ── */
@@ -882,7 +884,7 @@ async function restoreFromDrive() {
 /* ── ACTUALIZACIÓN AUTOMÁTICA ──
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga una vez. */
-const BUILD = "20261206004249";
+const BUILD = "20261206010219";
 async function checkUpdate() {
   try {
     const r = await fetch('version.json?ts=' + Date.now(), { cache: 'no-store' });
