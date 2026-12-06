@@ -42,7 +42,9 @@ body{font-family:var(--body);color:var(--fg);margin:0}
 .screen::-webkit-scrollbar{display:none}
 
 .hd{padding:calc(env(safe-area-inset-top,0px) + 46px) 24px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.hd .car{width:84px;height:auto;flex:none;margin-bottom:40px}
+.hd{position:relative}
+.hd .car{width:min(148px,34vw);height:auto}
+.hd .hd-car{position:absolute;right:18px;top:calc(env(safe-area-inset-top,0px) + 66px)}
 .hd:has(.car) .upd{max-width:230px}
 .mark{font-family:'Josefin Sans';font-weight:600;font-size:12px;letter-spacing:.18em;color:var(--muted)}.mark b{color:var(--accent)}
 .odo{font-family:var(--num);font-weight:600;font-size:54px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}.odo span{font-size:19px;font-weight:500;color:var(--muted);margin-left:4px}
@@ -884,7 +886,7 @@ async function restoreFromDrive() {
 /* ── ACTUALIZACIÓN AUTOMÁTICA ──
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga una vez. */
-const BUILD = "20261206010219";
+const BUILD = "20261206010940";
 async function checkUpdate() {
   try {
     const r = await fetch('version.json?ts=' + Date.now(), { cache: 'no-store' });
