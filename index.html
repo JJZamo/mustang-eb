@@ -86,7 +86,9 @@ body{font-family:var(--body);color:var(--fg);margin:0}
 .tb{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;color:var(--muted);font-size:11.5px;font-weight:600;cursor:pointer;border-radius:12px}
 .tb.on{color:var(--accent)}
 .tl.back{display:inline-flex;align-items:center;gap:4px;margin-left:-4px}
-.tabs-a{margin:18px 24px 6px}
+.ltabs{display:flex;gap:18px;padding:8px 24px 0}
+.ltabs button{background:none;border:0;padding:0;min-height:36px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;opacity:.55;transition:opacity 160ms var(--ease)}
+.ltabs button[aria-selected="true"]{opacity:1;color:var(--fg)}
 .lbl{font-size:13px;font-weight:600;color:var(--muted);margin-top:8px}
 .btn{flex:1;min-height:52px;border-radius:14px;background:var(--accent);color:var(--on-accent);border:0;font-weight:600;font-size:16px;cursor:pointer}
 .btn:active{opacity:.85}
@@ -414,7 +416,7 @@ function homeA(){
   const rows=keys.map(k=>{const it=info(k),l=it.lvl,w=Math.max(4,Math.min(100,it.ratio*100));
     return`<button class="r sv${k===sel?' on':''}" data-sel="${k}" aria-pressed="${k===sel}"><span class="nm">${it.name}</span><span class="mini"><i class="${l==='ok'?'':l}" style="width:${w}%"></i></span><span class="v ${l==='ok'?'':l+'-t'}">${it.v==null?it.empty:fmtV(it.unit,it.v)}</span></button>`}).join('');
   return`${header(true,enterAnim)}${tach(sel)}${regBtn(sel)}
-  <div class="segp tabs-a" role="tablist" aria-label="Lista"><button role="tab" data-tab="svc" aria-pressed="${tabA==='svc'}">Servicios</button><button role="tab" data-tab="comp" aria-pressed="${tabA==='comp'}">Componentes</button></div>
+  <div class="ltabs" role="tablist" aria-label="Lista"><button role="tab" data-tab="svc" aria-selected="${tabA==='svc'}">Servicios</button><button role="tab" data-tab="comp" aria-selected="${tabA==='comp'}">Componentes</button></div>
   <div class="list">${rows}</div>${foot()}`;
 }
 
@@ -879,7 +881,7 @@ async function restoreFromDrive() {
 /* ── ACTUALIZACIÓN AUTOMÁTICA ──
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga una vez. */
-const BUILD = "20261206003347";
+const BUILD = "20261206003904";
 async function checkUpdate() {
   try {
     const r = await fetch('version.json?ts=' + Date.now(), { cache: 'no-store' });
